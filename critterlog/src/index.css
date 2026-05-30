@@ -1,0 +1,151 @@
+:root {
+  --ground: #ffffff;
+  --ink: #1a1a1a;
+  --chrome: #ffd500;
+  --moss: #2d5016;
+  --surface: #f4f4f0;
+  --muted: #6b7280;
+  --border: #eeeeee;
+  --tab-inactive: #888888;
+  --highlight: #fffbe6;
+  --camera-bg: #1a1a1a;
+  --camera-card: #242424;
+  --camera-muted: #9ca3af;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui: 'DM Sans', system-ui, sans-serif;
+  --page-padding: 24px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: var(--ground);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.app-shell {
+  min-height: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  background: var(--ground);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.page-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: calc(88px + var(--safe-bottom));
+}
+
+.page-scroll.no-tab {
+  padding-bottom: var(--safe-bottom);
+}
+
+.display {
+  font-family: var(--font-display);
+}
+
+.label-caps {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.season-chip {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--chrome);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.line-art-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.line-art {
+  position: absolute;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+}
+
+.line-art.dark {
+  mix-blend-mode: normal;
+  filter: invert(1) brightness(1.4);
+  opacity: 0.18;
+}
+
+.page-content {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes beetle-orbit {
+  from {
+    transform: rotate(0deg) translateX(62px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(62px) rotate(-360deg);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
